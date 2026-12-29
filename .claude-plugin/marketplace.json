@@ -1,0 +1,16 @@
+{
+  "name": "thienan-ban-giam-doc",
+  "owner": {
+    "name": "Ban Giám đốc"
+  },
+  "metadata": {
+    "description": "Skill theo vị trí của Ban Giám đốc: 2 skill nghiệp vụ và 1 skill ghi góp ý."
+  },
+  "plugins": [
+    {
+      "name": "thienan-ban-giam-doc",
+      "source": "./",
+      "description": "Skill theo vị trí của Ban Giám đốc: 2 skill nghiệp vụ và 1 skill ghi góp ý."
+    }
+  ]
+}

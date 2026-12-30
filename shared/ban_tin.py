@@ -229,7 +229,7 @@ def tien(ds, k, nay, r):
                 thap, ngay_thap = du, n
             if du < k["muc_tien_toi_thieu"]:
                 thieu = thieu or n
-                duoi.append((n, du))
+                duoi.append((n, du, du + chac + (chua if dem_ca else 0)))
             du += chac + (chua if dem_ca else 0)
         kq[ten] = {"thieu": thieu, "thap": thap, "ngay_thap": ngay_thap, "duoi": duoi}
     return kq
@@ -248,7 +248,7 @@ def nhac(so_, k, nay, r):
 
     for d in so_["cong_trinh"]:
         if chuan_hoa(c(d, "an_toan_chat_luong")) == "nghiem_trong":
-            them("NGUY HIỂM", 0, 0, f"{ten_ct(d)} có vấn đề an toàn, chất lượng nghiêm trọng")
+            them("NGUY HIỂM", 0, 0, ten_ct(d) + (f": {gon(c(d, 'mo_ta_an_toan'))}" if c(d, "mo_ta_an_toan") else " có vấn đề an toàn, chất lượng nghiêm trọng, sổ chưa ghi lỗi gì, ở đâu"))
     for d in so_["quyet_dinh"]:
         tt = chuan_hoa(c(d, "trang_thai"))
         if tt == "cho_quyet":
@@ -338,13 +338,16 @@ def main():
     xep = {"ĐỎ": 0, "SỐ CŨ": 1, "VÀNG": 2, "CHƯA ĐỦ SỐ": 3, "CHƯA KHỞI CÔNG": 4, "XANH": 5}
     ct.sort(key=lambda x: (xep[x["mau"]], x["diem"] if x["diem"] is not None else 999))
     f = lambda v: "chưa có" if v is None else f"{v:,.0f}"
-    print(f"BẢN TIN {nay:%d/%m/%Y} (tiền: {dv})\n\nVIỆC ĐẾN HẠN: {len(viec)}")
+    print(f"BẢN TIN {nay:%d/%m/%Y} (tiền: {dv})")
+    if any(str(v).startswith("MẪU") for t_ in TRANG[:5] for d in so_[t_] for v in d.values()):
+        print("CẢNH BÁO: sổ còn dòng MẪU là số liệu ví dụ, không dùng để quyết định")
+    print(f"\nVIỆC ĐẾN HẠN: {len(viec)}")
     for x in viec:
         print(" -", x)
     print("\nCÔNG TRÌNH")
     cho = [khoa_ten(c(d, "dong")) for d in so_.get("can_xac_nhan", [])]
     for x in ct:
-        print(f" - {x['mau']} {x['ten']}: điểm {'không chấm (dự án đầu tư)' if x['loai'] == 'dau_tu' else str(x['diem']) + (' (tính trên số cũ, không dùng để kết luận)' if x['cu'] else '') if x['diem'] is not None else 'chưa chấm' if x['mau'] == 'CHƯA KHỞI CÔNG' else 'chưa đủ số để chấm'}"
+        print(f" - {'CHỜ XÁC NHẬN, tạm tính XANH' if x['mau'] == 'XANH' and khoa_ten(x['ten']) in cho else x['mau']} {x['ten']}: điểm {'không chấm (dự án đầu tư)' if x['loai'] == 'dau_tu' else str(x['diem']) + (' (tính trên số cũ, không dùng để kết luận)' if x['cu'] else '') if x['diem'] is not None else 'chưa chấm' if x['mau'] == 'CHƯA KHỞI CÔNG' else 'chưa đủ số để chấm'}"
               + (f", lãi dự báo {f(x['lai'])} (kế hoạch {f(x['lai_kh'])})" if x["loai"] != "dau_tu" else "")
               + (f"; {'; '.join(x['do'] + x['vang'])}" if x["do"] or x["vang"] else "") + (f"; thiếu: {', '.join(x['thieu'])}" if x["thieu"] else "")
               + (f"; TẠM TÍNH, còn {cho.count(khoa_ten(x['ten']))} chỗ chờ xác nhận" if khoa_ten(x["ten"]) in cho else "") + (f"; ô cũ nhất chốt {x['chot']:%d/%m}" if x["chot"] else "") + f"; phụ trách {x['nguoi'] or 'CHƯA CÓ'}")
@@ -358,7 +361,7 @@ def main():
         for ten, nhan in (("co_so", "Cơ sở, khoản thu sắp tới về đúng ngày, khoản đã quá hạn không tính"), ("than_trong", "Thận trọng, chỉ tính khoản thu chắc chắn")):
             y = t[ten]
             print(f" - {nhan}: thấp nhất {f(y['thap'])} ngày {y['ngay_thap']:%d/%m}; " + (f"DƯỚI {muc} từ {y['thieu']:%d/%m}" if y["thieu"] else f"không xuống dưới {muc.lower()}")
-                  + (". Các ngày dưới mức: " + "; ".join(f"{n:%d/%m} còn {f(s)}" for n, s in y["duoi"][:6]) if len(y["duoi"]) > 1 else ""))
+                  + (". Các ngày dưới mức: " + "; ".join(f"{n:%d/%m} còn {f(s)}" + (f" trước khi thu, cuối ngày {f(e)}" if e != s else "") for n, s, e in y["duoi"][:6]) if len(y["duoi"]) > 1 else ""))
         print(" - Trong một ngày, tính chi trước rồi mới tính thu")
         tre = dt.timedelta(a.thu_tre)
         cham = [{**d, "ngay": n + tre} if chuan_hoa(c(d, "thu_chi")) == "thu" and (n := Doc().ngay(d, "ngay", "")) and n >= nay else d for d in so_["thu_chi"]]
@@ -370,8 +373,6 @@ def main():
         print(f" - Quá hạn chưa thu {(nay - n).days} ngày: {nd}, {f(st)}, {ng or 'chưa có người theo'}")
     for n, nd, st, ng in t["qua_chi"]:
         print(f" - Quá hạn chưa trả {(nay - n).days} ngày, đã tính như phải trả hôm nay: {nd}, {f(st)}, {ng or 'chưa có người theo'}")
-    if any(str(v).startswith("MẪU") for t_ in TRANG[:5] for d in so_[t_] for v in d.values()):
-        print("CẢNH BÁO: sổ còn dòng MẪU là số liệu ví dụ, không dùng để quyết định")
     for x in loi:
         print("CẢNH BÁO:", x)
     print("\nTIN NHẮC NGẮN\n" + tin)

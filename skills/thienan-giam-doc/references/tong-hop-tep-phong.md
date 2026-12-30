@@ -10,7 +10,12 @@ Cần hai thứ: **các tệp phòng** và **sổ điều hành kỳ trước**.
 2. **Với mỗi tệp xác định bốn điều**: phòng nào, ngày chốt số liệu, đơn vị tiền, số lũy kế hay số trong kỳ. Ngày chốt lấy trong tệp, không lấy ngày gửi. Không thấy thì để trống, công cụ sẽ đưa vào chỗ cần hỏi.
 3. **Lập tệp .json** đúng dạng `assets/mau_gop.json`, mỗi dòng nguồn một mục. Số tiền giữ nguyên như tệp gốc và ghi `don_vi`, không tự đổi.
 4. **Chạy `gop_so.py`**, rồi chạy `ban_tin.py` trên sổ vừa ra.
-5. **Trả lời**, tổng cộng không quá hai màn hình điện thoại: việc nguy hiểm và việc cần quyết; công trình; tiền; hạn; phòng chưa nộp; tối đa 5 chỗ cần xác nhận quan trọng nhất, mỗi chỗ nêu hai số, hai nguồn, nên hỏi ai. Gửi kèm sổ mới.
+5. **Trả lời, khoảng 250 đến 350 từ**, đọc hết trong hai màn hình điện thoại. Chi tiết đã nằm trong sổ mới gửi kèm, không chép lại. Đúng năm phần, phần nào không có gì thì bỏ:
+   - **Cần quyết** (tối đa 3 việc): việc, hạn, đề xuất, mỗi việc 1 đến 2 câu. Nguy hiểm tính mạng đứng đầu.
+   - **Công trình**: một bảng gồm màu, lãi dự báo so kế hoạch, tiến độ; thêm một câu cho mỗi công trình đỏ hoặc đổi màu. Công trình ổn không giải thích.
+   - **Tiền**: ngày thấp nhất, còn bao nhiêu, điều gì làm xấu hơn. Mỗi con số nói rõ đang giả định khoản nào về, khoản nào không. Tối đa 3 câu.
+   - **Hạn, việc trễ**: mỗi việc một dòng, chỉ việc phải làm trong 14 ngày.
+   - **Cần xác nhận**: tối đa 3 chỗ ảnh hưởng lớn nhất, mỗi chỗ nêu hai số, hỏi ai. Kèm câu "còn N chỗ khác ở trang Cần xác nhận" và phòng chưa nộp.
 
 ## Chuyển cột cho đúng
 
@@ -19,7 +24,7 @@ Cần hai thứ: **các tệp phòng** và **sổ điều hành kỳ trước**.
 | Công trình: Giá hợp đồng, Giá vốn kế hoạch, Ước chi còn lại, Đã nghiệm thu | Báo cáo QS, kế hoạch | Giá hợp đồng ghi chưa VAT, đã cộng phụ lục đã ký. Nghiệm thu là số lũy kế chủ đầu tư đã ký, không phải sản lượng tự tính. Kế toán chỉ ghi "đã xuất hóa đơn" là số khác nghĩa: không đưa vào cột này, đưa chênh lệch với QS vào `"hoi"` |
 | Công trình: Chi phí đã chi, Đã thu | Kế toán: 154, 131, 331 | Lũy kế từ đầu công trình, không phải trong tháng. Đã thu không gồm tạm ứng. Chi phí gồm cả nợ nhà cung cấp đã nhận hàng |
 | Công trình: % kế hoạch, % thực tế, an toàn, nguồn lực | Ban Điều hành, chỉ huy trưởng | Phần trăm gõ 60, không gõ 0,6. Chỉ ghi Tốt, Đủ khi tệp có nói |
-| Thu chi | Kế hoạch thu chi, công nợ đến hạn | Chắc chắn = Có chỉ khi có văn bản nêu cả số tiền và thời hạn trả; phòng chỉ kể lại mà chưa gửi bản chụp thì vẫn ghi Có nhưng xin bản chụp. "Đã xác nhận" mà không rõ ngày trả: ghi Không và đưa vào `"hoi"` |
+| Thu chi | Kế hoạch thu chi, công nợ đến hạn | Chắc chắn = Có chỉ khi có văn bản nêu cả số tiền và thời hạn trả; phòng chỉ kể lại mà chưa gửi bản chụp thì vẫn ghi Có nhưng xin bản chụp. Ngày dự kiến trong bảng của phòng không phải ngày trả có xác nhận. "Đã xác nhận" mà không rõ ngày trả: ghi Không và đưa vào `"hoi"` |
 | Việc giao | Báo cáo tuần, biên bản họp | Một việc một người làm, một hạn. "Trước ngày 13" thì hạn là ngày 12 |
 | Hạn | Tài chính (bảo lãnh, tín dụng), Pháp chế (hợp đồng, giấy phép), Thiết bị (kiểm định) | Trị giá bảo lãnh ghi vào Nội dung. Thiếu số ngày phải làm trước thì hỏi |
 | Quyết định | Tờ trình, kiến nghị trong báo cáo | Phòng chỉ được đưa vào mục Chờ quyết. Khoản mua chưa có trong kế hoạch chi thì nói rõ |
@@ -27,7 +32,7 @@ Cần hai thứ: **các tệp phòng** và **sổ điều hành kỳ trước**.
 
 Đổi lời kể thành lựa chọn, và nêu lời gốc trong câu trả lời để Giám đốc tự xét:
 
-- **Nghiêm trọng:** đang có nguy cơ sập, ngã, điện giật, cháy, hoặc lỗi kết cấu; đã có tai nạn. Kèm một dòng Quyết định: "Dừng thi công [vị trí] vì [lý do]", hạn là hôm nay, để tin nhắc nói đúng chỗ.
+- **Nghiêm trọng:** đang có nguy cơ sập, ngã, điện giật, cháy, hoặc lỗi kết cấu; đã có tai nạn. Ghi lỗi gì, ở đâu vào cột Mô tả an toàn (tin Zalo dùng chữ này) và kèm một dòng Quyết định: "Dừng thi công [vị trí] vì [lý do]", hạn là hôm nay, để tin nhắc nói đúng chỗ.
 - **Cần xử lý:** có lỗi, có biên bản nhắc, chưa nguy hiểm ngay. **Tốt:** tệp nói đã kiểm tra đạt.
 - **Nguồn lực:** thiếu người, máy làm chậm việc là Thiếu; đủ nhưng phải tăng ca, mượn là Căng.
 
@@ -38,10 +43,11 @@ Số có VAT hoặc chỉ là số trong tháng: không đưa vào cột lũy k�
 ## Từ kỳ thứ hai
 
 - **Khoản thu chi, việc, hạn đã có trong sổ** thì chép đúng nguyên văn Nội dung trong sổ, kể cả khi phòng ghi khác. Khác một chữ là thành khoản mới, tiền bị tính hai lần. Khoản cũ đã thu, đã trả thì Đã xong = Có.
+- **Đọc cả cột Nguồn ở trang Nguồn số liệu** của sổ kỳ trước: nghi vấn ghi ở đó (hàng đã nhận chưa vào chi phí) mà chưa rõ thì đưa vào `"hoi"`, vì số mới sẽ ghi đè.
 - **Chỗ chờ xác nhận kỳ trước** công cụ tự chuyển sang. Kỳ này đã rõ thì ghi vào `"da_giai_quyet"`.
-- **So với kỳ trước:** nêu công trình đổi màu, lãi dự báo thay đổi nhiều, số lũy kế bị giảm.
+- **So với kỳ trước:** nêu công trình đổi màu, số lũy kế bị giảm. Lãi dự báo đổi thì nêu đủ các nguyên nhân công cụ in ra, cộng lại bằng đúng mức đổi; nói thêm nghiệm thu có tăng theo chi phí không.
 - **Phòng phải nộp:** lấy ở `quy-dinh-phong.md`; chưa có thì lấy các phòng đã gửi kỳ trước và nói rõ là đang suy ra.
-- **Dấu Nghiêm trọng từ kỳ trước** giữ nguyên đến khi có biên bản kiểm tra đạt. Không có vị trí thì hỏi ngay, không tự đặt.
+- **Dấu Nghiêm trọng từ kỳ trước** giữ nguyên đến khi có biên bản kiểm tra đạt. Không có vị trí thì hỏi ngay lỗi gì, ở đâu, đã dừng chưa; không tự đặt.
 
 Giám đốc nhắn một mức cài đặt (ví dụ giữ tối thiểu 3 tỷ): thêm dòng trang Cài đặt có `"xac_nhan": true`, nguồn ghi "Giám đốc nhắn" và ngày.
 

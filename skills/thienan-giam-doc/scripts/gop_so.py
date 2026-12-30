@@ -13,6 +13,7 @@ import argparse
 import datetime as dt
 import difflib
 import json
+from copy import copy
 
 from openpyxl import load_workbook
 
@@ -60,6 +61,11 @@ class So:
         if thieu:
             raise LoiDuLieu(f"{f}: thiếu trang {', '.join(thieu)}. Dùng mẫu assets/mau_so_dieu_hanh.xlsx")
         self.cot = {t: {chuan_hoa(o.value): o.column for o in self.ws[t][1] if o.value} for t in KHOA}
+        if "mo_ta_an_toan" not in self.cot["cong_trinh"]:  # sổ bản cũ chưa có cột này
+            w = self.ws["cong_trinh"]
+            j = max(self.cot["cong_trinh"].values()) + 1
+            w.cell(1, j, "Mô tả an toàn")._style = copy(w.cell(1, j - 1)._style)
+            self.cot["cong_trinh"]["mo_ta_an_toan"] = j
         self.nguon, self.co_mau, self.xoa_vd = {}, False, False
         self.bo_mau()
         w = self.ws.get(chuan_hoa(CHO))
@@ -291,9 +297,13 @@ def gop(so_, goc, nay):
                 truoc[k] = (cu, so_.nguon.get(k), moi)
             if ok:
                 da_ok.add(k)
+            if x == "an_toan_chat_luong" and cu not in (None, "") and not giong(cu, moi) and "mo_ta_an_toan" not in v:
+                so_.ws[t].cell(h, so_.cot[t]["mo_ta_an_toan"]).value = None  # mức đã đổi thì mô tả cũ không còn đúng
             so_.ghi(t, h, x, moi, d, chot)
             lan_nay[k] = f"{noi} ({chot:%d/%m})"
             da.append((so_.ws[t].title, ten, ten_cot, cu, moi))
+        if v.get("an_toan_chat_luong") == "Nghiêm trọng" and not so_.lay(t, h, "mo_ta_an_toan"):
+            chu_y.append(f"{ten}: Nghiêm trọng nhưng chưa có Mô tả an toàn, hỏi ngay lỗi gì, ở đâu")
         if v.get("an_toan_chat_luong") == "Nghiêm trọng" and not any("dung" in so_.khoa("quyet_dinh", i)[0].split("_") for i in so_.dong("quyet_dinh")) and not any(chuan_hoa(z.get("trang")) == "quyet_dinh" for z in goc["dong"]):
             chu_y.append(f"{ten}: Nghiêm trọng nhưng chưa có dòng Quyết định 'Dừng thi công [vị trí] vì [lý do]'")
         if t == "cai_dat" and khoa == ("so_du_tien",):
@@ -367,6 +377,12 @@ def main():
     print(f"ĐÃ GHÉP {len(da)} ô, CẦN XÁC NHẬN {len(cho)} chỗ, tệp {a.out}")
     if so_.co_mau:
         print("Đã bỏ các dòng MẪU." + (" Số ví dụ ở trang Cài đặt cũng bỏ, Giám đốc cần cho mức tiền tối thiểu." if so_.xoa_vd else ""))
+    doi_lai = {}
+    for t, x, ct, cu, m in da:
+        if t == "Công trình" and ct in ("Giá hợp đồng", "Chi phí đã chi", "Ước chi còn lại") and cu not in (None, "") and not giong(cu, m):
+            doi_lai.setdefault(x, []).append((ct, (m - cu) * (1 if ct == "Giá hợp đồng" else -1)))
+    for x, ds in doi_lai.items():
+        print(f"LÃI DỰ BÁO {x} đổi {sum(v for _, v in ds):+,.10g} so với kỳ trước, gồm: " + "; ".join(f"do {ct} {v:+,.10g}" for ct, v in ds))
     if thieu:
         print("CHƯA NỘP:", ", ".join(thieu))
     for nd, ds in (("CẦN XÁC NHẬN (chưa ghi vào sổ)", [f"{t} | {x or 'chưa rõ dòng'}: {ly} [{ng}]" for t, x, ly, ng in cho]), ("CHÚ Ý", chu_y),

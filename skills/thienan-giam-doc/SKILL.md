@@ -39,7 +39,7 @@ Giám đốc là người quyết. Không soạn văn bản như thể đã quy�
 
 ## Ghi lại quyết định
 
-Quyết xong, đưa một dòng đúng cột trang Quyết định của sổ để dán: Mã, Cần quyết, Người trình, Hạn quyết, Nếu chậm thì, Trạng thái, Kết quả và lý do (kèm điều dự kiến), Ngày quyết, Ngày xem lại (thường sau 1–3 tháng), Đã xem lại. Đến ngày xem lại: so dự kiến với thực tế, sai thì rút bài học, không bào chữa.
+Quyết xong, đưa một dòng đúng cột trang Quyết định của sổ để dán: Mã, Cần quyết, Người trình, Hạn quyết, Nếu chậm thì, Trạng thái, Kết quả và lý do (kèm điều dự kiến), Ngày quyết, Ngày xem lại (thường sau 1–3 tháng), Đã xem lại. Nói rõ là chưa ghi vào sổ, Giám đốc hoặc thư ký dán vào. Đến ngày xem lại: so dự kiến với thực tế, sai thì rút bài học, không bào chữa.
 
 ## Công trình và tiền
 

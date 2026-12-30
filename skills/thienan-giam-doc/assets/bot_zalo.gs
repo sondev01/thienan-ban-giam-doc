@@ -314,7 +314,7 @@ function lapNhac(so, k, nay, r) {
   var ds = [];
   function them(loai, thuTu, n, nd) { ds.push([loai === 'NGUY HIỂM' ? 0 : n <= 0 ? 1 : 2, n > 0 ? n : 0, thuTu, n, ds.length, loai + ': ' + nd]); }
   so.cong_trinh.forEach(function (d) {
-    if (slug(d.an_toan_chat_luong) === 'nghiem_trong') them('NGUY HIỂM', 0, 0, tenCt(d) + ' có vấn đề an toàn, chất lượng nghiêm trọng');
+    if (slug(d.an_toan_chat_luong) === 'nghiem_trong') them('NGUY HIỂM', 0, 0, tenCt(d) + (chu(d, 'mo_ta_an_toan') ? ': ' + gon(chu(d, 'mo_ta_an_toan')) : ' có vấn đề an toàn, chất lượng nghiêm trọng, sổ chưa ghi lỗi gì, ở đâu'));
   });
   so.quyet_dinh.forEach(function (d) {
     var tt = slug(d.trang_thai), h;

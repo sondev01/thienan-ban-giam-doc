@@ -104,6 +104,13 @@ class GopSo(unittest.TestCase):
             self.so = gop_so.So(f)
         self.assertEqual(self.o("diem_ky_truoc"), 97)
 
+    def test_mo_ta_an_toan_theo_muc(self):
+        at = "An_toàn_chất_lượng"
+        self.gop(self.d(Công_trình="CT A", **{at: "Nghiêm trọng"}, Mô_tả_an_toàn="Giàn giáo tầng 8 võng"))
+        self.assertEqual(self.o("mo_ta_an_toan"), "Giàn giáo tầng 8 võng")
+        self.gop(self.d(Công_trình="CT A", **{at: "Tốt"}, chot="2027-01-10"))
+        self.assertIsNone(self.o("mo_ta_an_toan"))
+
     def test_phong_khong_tu_quyet(self):
         _, cho, _ = self.gop(self.d("Quyết định", Cần_quyết="Chọn thầu cọc", Trạng_thái="Đã quyết"))
         self.assertEqual(self.o("trang_thai", "chon_thau_coc", "quyet_dinh"), "Chờ quyết")

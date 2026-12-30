@@ -34,6 +34,8 @@ class BanTin(unittest.TestCase):
         self.so["cong_trinh"][2]["an_toan_chat_luong"] = "Nghiêm trọng"
         self.assertEqual(self.ct("Đường C")["mau"], "ĐỎ")
         self.assertTrue(self.m.phan_tich(self.so, self.nay)[3][0].startswith("NGUY HIỂM"))
+        self.so["cong_trinh"][2]["mo_ta_an_toan"] = "giàn giáo tầng 8 võng"
+        self.assertIn("tầng 8", self.m.phan_tich(self.so, self.nay)[3][0])
 
     def test_quy_tac_mau(self):
         a = self.so["cong_trinh"][0]

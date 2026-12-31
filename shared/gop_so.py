@@ -7,7 +7,7 @@ nguon ghi tệp, trang, dòng. Số tiền giữ nguyên như tệp gốc, ghi d
 Tên viết tắt (CC, NX) tự hiểu là một; tên khác hẳn thì khai "ten_khac": {"tên trong tệp": "tên trong sổ"}. Nghi vấn trong ghi chú của phòng: thêm mục "hoi": [{"trang", "dong", "noi_dung", "nguon"}].
 Hai phòng lệch nhau, nghi sai đơn vị, tên gần giống, phòng tự ghi đã quyết: không ghi vào sổ, đưa vào trang Cần xác nhận.
 Mục chờ xác nhận của kỳ trước tự chuyển sang; đã rõ thì ghi "da_giai_quyet": ["đoạn chữ trong mục đó"].
-Trang có thể ghép: Công trình, Thu chi, Việc giao, Hạn, Quyết định, Cài đặt, Công nợ, Phát sinh, Việc sắp tới, Nhân sự chủ chốt, "Vật tư, mua sắm". Sổ cũ thiếu trang nào thì công cụ tự thêm.
+Trang có thể ghép: Công trình, Thu chi, Việc giao, Hạn, Quyết định, Cài đặt, Công nợ, Phát sinh, Việc sắp tới, Nhân sự chủ chốt, "Vật tư, mua sắm", Chỉ tiêu phòng. Sổ cũ thiếu trang nào thì công cụ tự thêm.
 Giám đốc xác nhận rồi thì thêm "xac_nhan": true vào dòng đúng, bỏ dòng sai, chạy lại. Sổ gốc không bị sửa.
 """
 import argparse
@@ -26,17 +26,18 @@ from xlsx_chung import NEN_CANH_BAO, LoiDuLieu, an_toan, chay, chuan_hoa, ghi_ha
 
 KHOA = {"cong_trinh": ("cong_trinh",), "thu_chi": ("thu_chi", "noi_dung", "cong_trinh"), "viec_giao": ("noi_dung", "nguoi_lam"),
         "han": ("loai", "noi_dung", "cong_trinh"), "quyet_dinh": ("can_quyet",), "cai_dat": ("muc",),
-        "cong_no": ("khach_no", "cong_trinh", "noi_dung"), "phat_sinh": ("cong_trinh", "noi_dung"), "viec_sap_toi": ("goi_viec",), "nhan_su_chu_chot": ("vi_tri", "noi_lam"), "vat_tu_mua_sam": ("cong_trinh", "noi_dung")}
-NHAN = {"cong_trinh": "cong_trinh", "cai_dat": "muc", "quyet_dinh": "can_quyet", "viec_sap_toi": "goi_viec", "nhan_su_chu_chot": "vi_tri"}
+        "cong_no": ("khach_no", "cong_trinh", "noi_dung"), "phat_sinh": ("cong_trinh", "noi_dung"), "viec_sap_toi": ("goi_viec",), "nhan_su_chu_chot": ("vi_tri", "noi_lam"), "vat_tu_mua_sam": ("cong_trinh", "noi_dung"),
+        "chi_tieu_phong": ("phong", "chi_tieu")}
+NHAN = {"cong_trinh": "cong_trinh", "cai_dat": "muc", "quyet_dinh": "can_quyet", "viec_sap_toi": "goi_viec", "nhan_su_chu_chot": "vi_tri", "chi_tieu_phong": "chi_tieu"}
 BAT_BUOC = {"cong_trinh": ("cong_trinh",), "thu_chi": ("ngay", "thu_chi", "noi_dung", "so_tien"), "viec_giao": ("noi_dung", "han"),
             "han": ("noi_dung", "ngay_het_han"), "quyet_dinh": ("can_quyet",), "cai_dat": ("muc", "gia_tri"),
-            "cong_no": ("khach_no", "con_no"), "phat_sinh": ("cong_trinh", "noi_dung"), "viec_sap_toi": ("goi_viec",), "nhan_su_chu_chot": ("vi_tri",), "vat_tu_mua_sam": ("noi_dung",)}
+            "cong_no": ("khach_no", "con_no"), "phat_sinh": ("cong_trinh", "noi_dung"), "viec_sap_toi": ("goi_viec",), "nhan_su_chu_chot": ("vi_tri",), "vat_tu_mua_sam": ("noi_dung",), "chi_tieu_phong": ("phong", "chi_tieu")}
 TIEN = {"cong_trinh": ("gia_hop_dong", "gia_von_ke_hoach", "chi_phi_da_chi", "uoc_chi_con_lai", "da_nghiem_thu", "da_thu"), "thu_chi": ("so_tien",),
         "cong_no": ("con_no",), "phat_sinh": ("gia_de_nghi", "chi_phi_da_lam"), "viec_sap_toi": ("gia_tri",)}
-SO = {"viec_giao": ("so_lan_gia_han",), "han": ("phai_lam_truoc_ngay",), "vat_tu_mua_sam": ("dinh_muc", "thuc_dung", "gia_mua", "gia_so_sanh", "so_bao_gia")}
+SO = {"viec_giao": ("so_lan_gia_han",), "han": ("phai_lam_truoc_ngay",), "vat_tu_mua_sam": ("dinh_muc", "thuc_dung", "gia_mua", "gia_so_sanh", "so_bao_gia"), "chi_tieu_phong": ("ke_hoach", "thuc_hien")}
 PCT = ("ke_hoach", "thuc_te")
 NGAY = {"cong_trinh": ("ngay_chot",), "thu_chi": ("ngay",), "viec_giao": ("han",), "han": ("ngay_het_han",), "quyet_dinh": ("han_quyet", "ngay_quyet", "ngay_xem_lai"),
-        "cong_no": ("ngay_den_han", "ngay_hen_tra"), "phat_sinh": ("ngay_gui",), "viec_sap_toi": ("ngay_nop",), "nhan_su_chu_chot": ("han",)}
+        "cong_no": ("ngay_den_han", "ngay_hen_tra"), "phat_sinh": ("ngay_gui",), "viec_sap_toi": ("ngay_nop",), "nhan_su_chu_chot": ("han",), "chi_tieu_phong": ("ngay_chot",)}
 CHON = {("cong_trinh", "loai"): ("Nhận thầu", "Đầu tư"), ("cong_trinh", "an_toan_chat_luong"): ("Tốt", "Cần xử lý", "Nghiêm trọng"),
         ("cong_trinh", "phap_ly"): ("Đủ", "Đang chờ", "Thiếu"), ("cong_trinh", "nguon_luc"): ("Đủ", "Căng", "Thiếu"),
         ("thu_chi", "thu_chi"): ("Thu", "Chi"), ("thu_chi", "chac_chan"): ("Có", "Không"), ("thu_chi", "da_xong"): ("Có", "Không"),
@@ -195,7 +196,7 @@ def doi(t, d, so_, r):
         elif t == "cong_trinh" and x in PCT or t == "viec_sap_toi" and x == "kha_nang":
             v = r.so(o, x, "", True)
         elif x in SO.get(t, ()):
-            v = r.so(o, x, "")
+            v = r.so(o, x, "Cài đặt" if t == "chi_tieu_phong" else "")  # lợi nhuận có thể âm
         elif x in NGAY.get(t, ()):
             v = r.ngay(o, x, "")
         elif t == "cai_dat" and x == "gia_tri" and chuan_hoa(d["du_lieu"].get("Mục")) != "don_vi_tien":

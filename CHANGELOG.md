@@ -2,8 +2,8 @@
 
 ## 0.1.4 (31/12/2026)
 
-- Giám đốc: luồng mới từ thư mục Google Drive của các phòng, Claude phân tích, ghi trang Kết luận, Duet báo cáo từ sổ mới nhất. Không còn bắt buộc Google Sheet.
-- Sổ điều hành thêm năm trang: Công nợ, Phát sinh, Việc sắp tới, Nhân sự chủ chốt, Vật tư, mua sắm. Sổ cũ vẫn dùng được, công cụ tự thêm trang thiếu.
+- Giám đốc: luồng mới từ thư mục Google Drive của các phòng, 8 giờ sáng Duet đọc tệp mới, ghép sổ, phân tích và báo cáo. Không còn bắt buộc Google Sheet.
+- Sổ điều hành thêm sáu trang: Công nợ, Phát sinh, Việc sắp tới, Nhân sự chủ chốt, Vật tư, mua sắm, Chỉ tiêu phòng (dùng cho mọi phòng). Sổ cũ vẫn dùng được, công cụ tự thêm trang thiếu.
 - Hướng dẫn lập thư mục, phân quyền và quy ước đặt tên tệp cho các phòng.
 
 ## 0.1.3 (30/12/2026)

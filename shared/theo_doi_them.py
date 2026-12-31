@@ -1,4 +1,4 @@
-"""Năm trang theo dõi thêm của sổ điều hành và trang Kết luận. ban_tin.py và gop_so.py dùng chung.
+"""Sáu trang theo dõi thêm của sổ điều hành và trang Kết luận. ban_tin.py và gop_so.py dùng chung.
 
 Các trang này không bắt buộc: sổ cũ chưa có vẫn chạy, gop_so.py tự thêm trang trống.
 """
@@ -18,11 +18,14 @@ TRANG_THEM = {
                                               ("Người thay", 16, ("Có", "Đang kèm", "Chưa có")), ("Việc cần làm", 36, None), ("Hạn", 13, None)]),
     "vat_tu_mua_sam": ("Vật tư, mua sắm", [("Công trình", 22, None), ("Nội dung", 30, None), ("Đơn vị", 9, None), ("Định mức", 13, None), ("Thực dùng", 13, None),
                                            ("Giá mua", 13, None), ("Giá so sánh", 13, None), ("Số báo giá", 10, None), ("Người phụ trách", 20, None)]),
+    "chi_tieu_phong": ("Chỉ tiêu phòng", [("Phòng", 24, None), ("Chỉ tiêu", 34, None), ("Đơn vị", 12, None), ("Kế hoạch", 14, None), ("Thực hiện", 14, None), ("Chiều tốt", 10, ("Cao", "Thấp")),
+                                          ("Vướng mắc", 36, None), ("Cần Giám đốc", 36, None), ("Người phụ trách", 20, None), ("Ngày chốt", 13, None)]),
 }
-MUC_THEM = {"no_qua_han_bao_dong_ngay": 60, "phat_sinh_cho_tra_loi_ngay": 14, "hao_hut_bao_dong": 5, "gia_mua_vuot_bao_dong": 5, "so_bao_gia_toi_thieu": 3, "san_luong_can_moi_thang": 0}
+MUC_THEM = {"no_qua_han_bao_dong_ngay": 60, "phat_sinh_cho_tra_loi_ngay": 14, "hao_hut_bao_dong": 5, "gia_mua_vuot_bao_dong": 5, "so_bao_gia_toi_thieu": 3, "san_luong_can_moi_thang": 0,
+            "chi_tieu_lech_bao_dong": 10, "chi_tieu_cu_sau_ngay": 35}
 KET_LUAN = "Kết luận"
 COT_KL = ("Nhóm", "Kết luận", "Đề xuất", "Căn cứ", "Hạn", "Người làm")
-NHOM_KL = ("An toàn", "Tiền", "Lãi lỗ", "Tiến độ", "Hợp đồng, pháp lý", "Việc sắp tới", "Con người", "Mua sắm, vật tư", "Khác")
+NHOM_KL = ("An toàn", "Tiền", "Lãi lỗ", "Tiến độ", "Hợp đồng, pháp lý", "Việc sắp tới", "Con người", "Mua sắm, vật tư", "Công ty, các phòng", "Khác")
 
 
 def chu(d, cot):
@@ -172,12 +175,48 @@ def vat_tu(ds, k, nay, r):
     return o
 
 
+def chi_tieu(ds, k, nay, r):
+    """Mỗi phòng vài chỉ tiêu, kế hoạch và thực hiện cùng một kỳ. Dùng cho cả công ty và các phòng không có trang riêng."""
+    o, phong, t = [], {}, "Chỉ tiêu phòng"
+    for d in ds:
+        # Lợi nhuận có thể âm, nên đọc theo cách của trang Cài đặt
+        kh, th, n = r.so(d, "ke_hoach", "Cài đặt"), r.so(d, "thuc_hien", "Cài đặt"), r.ngay(d, "ngay_chot", t)
+        p, dv, ly = chu(d, "phong") or "chưa ghi phòng", chu(d, "don_vi"), []
+        x = phong.setdefault(chuan_hoa(p), [p, 0, 0])
+        x[1] += 1
+        so_ = f"{f(th)} so kế hoạch {f(kh)} {dv}".strip() if th is not None and kh is not None else ""
+        if th is None:
+            ly.append("chưa có số thực hiện")
+        elif kh is None:
+            ly.append(f"thực hiện {f(th)} {dv}, chưa có kế hoạch để so".replace(" ,", ","))
+        elif chuan_hoa(chu(d, "chieu_tot")) == "thap":
+            if th > kh:
+                ly.append(so_ + ", vượt mức")
+        elif chuan_hoa(chu(d, "chieu_tot")) != "cao":
+            r.loi.append(f"{t} dòng {d['_hang']}: chưa chọn Chiều tốt (Cao hoặc Thấp)")
+        elif th < 0 or kh - th > abs(kh) * k["chi_tieu_lech_bao_dong"] / 100:
+            ly.append(so_ + ", thấp hơn kế hoạch")
+        if n and (nay - n).days > k["chi_tieu_cu_sau_ngay"]:
+            ly.append(f"số cũ, chốt {n:%d/%m}")
+        if n is None:
+            ly.append("chưa ghi ngày chốt")
+        xin = chu(d, "can_giam_doc")
+        if xin:
+            ly.append(f"XIN GIÁM ĐỐC: {xin}")
+        if ly:
+            x[2] += 1
+            o.append((True, f"{p}, {chu(d, 'chi_tieu')}: " + "; ".join(ly + ([chu(d, "vuong_mac")] if chu(d, "vuong_mac") else [])) + f"; phụ trách: {chu(d, 'nguoi_phu_trach') or 'CHƯA CÓ'}"))
+    on = [p for p, _, xau in phong.values() if not xau]
+    return o + ([(False, "Không có vấn đề: " + ", ".join(on))] if on else [])
+
+
 def tat_ca(so_, k, nay, r, ct):
     """[(tiêu đề, [(cần chú ý?, câu)])]. Trang chưa có số liệu thì nói là chưa có, không nói là ổn."""
     lai = {chuan_hoa(x["ten"]): x["lai"] for x in ct}
     ds = [("CÔNG NỢ PHẢI THU", "cong_no", lambda d: cong_no(d, k, nay, r)), ("PHÁT SINH CHƯA ĐƯỢC DUYỆT", "phat_sinh", lambda d: phat_sinh(d, k, nay, r, lai)),
           ("VIỆC LÀM SẮP TỚI", "viec_sap_toi", lambda d: viec_sap_toi(d, so_["cong_trinh"], k, nay, r)), ("NHÂN SỰ CHỦ CHỐT", "nhan_su_chu_chot", lambda d: nhan_su(d, k, nay, r)),
-          ("VẬT TƯ, MUA SẮM", "vat_tu_mua_sam", lambda d: vat_tu(d, k, nay, r))]
+          ("VẬT TƯ, MUA SẮM", "vat_tu_mua_sam", lambda d: vat_tu(d, k, nay, r)),
+          ("CÔNG TY VÀ CÁC PHÒNG", "chi_tieu_phong", lambda d: chi_tieu(d, k, nay, r))]
     kq = []
     for ten, trang, ham in ds:
         d = so_.get(trang) or []

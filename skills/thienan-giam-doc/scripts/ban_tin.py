@@ -6,7 +6,7 @@ Sổ: tệp .xlsx tải từ thư mục Google Drive hoặc gửi kèm, theo m�
 Đọc sổ qua kết nối Google Sheets thì lưu thành .json: {"Công trình": [[tiêu đề...], [dòng 1...], ...], "Thu chi": [...]} rồi chạy như trên.
 Điểm 100 chỉ dùng cho công trình nhận thầu. Thiếu một tiêu chí thì không chấm. Số quá cũ thì ghi SỐ CŨ, không kết luận.
 Không có --ngay thì lấy hôm nay. Mức báo động lấy ở trang Cài đặt.
-Sổ có thêm trang Công nợ, Phát sinh, Việc sắp tới, Nhân sự chủ chốt, "Vật tư, mua sắm" thì báo thêm năm phần đó; chưa có thì nói là chưa có số.
+Sổ có thêm trang Công nợ, Phát sinh, Việc sắp tới, Nhân sự chủ chốt, "Vật tư, mua sắm", Chỉ tiêu phòng thì báo thêm các phần đó; chưa có thì nói là chưa có số.
 Phân tích xong: lập ket_luan.json theo mẫu assets/mau_ket_luan.json rồi chạy lại, thêm --ket-luan ket_luan.json --ghi-vao so_dieu_hanh.xlsx, để ghi trang Kết luận vào sổ cho Duet báo cáo.
 """
 import argparse
@@ -419,7 +419,7 @@ def main():
         ghi_hang(w2, i, ["", an_toan("Ô cần sửa: " + x)], nen=NEN_CANH_BAO)
     trang_in(w2)
     w3 = wb.create_sheet("Theo dõi thêm")
-    tieu_de(w3, "CÔNG NỢ, PHÁT SINH, VIỆC SẮP TỚI, NHÂN SỰ, VẬT TƯ", 2)
+    tieu_de(w3, "CÔNG NỢ, PHÁT SINH, VIỆC SẮP TỚI, NHÂN SỰ, VẬT TƯ, CÁC PHÒNG", 2)
     hang_tieu_de(w3, 3, ["Phần", "Nội dung"], [32, 110])
     i = 4
     for ten, ds in them:

@@ -67,6 +67,15 @@ class TheoDoiThem(unittest.TestCase):
         o = th.nhan_su([d(vi_tri="CHT", tinh_trang="Ổn", nguoi_thay="Có"), d(vi_tri="KTT", tinh_trang="Đang trống")], K, NAY, self.r)
         self.assertEqual(len(o), 1)
 
+    def test_chi_tieu(self):
+        n = {"ngay_chot": NAY, "nguoi_phu_trach": "X"}
+        o = th.chi_tieu([d(phong="KT", chi_tieu="LN", ke_hoach=100, thuc_hien=-5, chieu_tot="Cao", **n), d(phong="TC", chi_tieu="Vay", ke_hoach=60, thuc_hien=61, chieu_tot="Thấp", **n),
+                         d(phong="BDS", chi_tieu="Bán", ke_hoach=10, thuc_hien=9, chieu_tot="Cao", **n), d(phong="TK", chi_tieu="BV", ke_hoach=5, thuc_hien=5, chieu_tot="Cao", can_giam_doc="chốt móng", **n)], K, NAY, self.r)
+        c = self.chu(o, True)
+        for x in ("KT, LN: -5 so kế hoạch 100, thấp hơn", "TC, Vay: 61 so kế hoạch 60, vượt mức", "XIN GIÁM ĐỐC: chốt móng"):
+            self.assertIn(x, c)
+        self.assertEqual(self.chu(o, False), "Không có vấn đề: BDS")
+
     def test_so_cu_van_chay(self):
         with tempfile.TemporaryDirectory() as t:
             f = os.path.join(t, "cu.xlsx")
@@ -78,7 +87,7 @@ class TheoDoiThem(unittest.TestCase):
             k, ct, *_ = ban_tin.phan_tich(so_, NAY)
             kq = dict(th.tat_ca(so_, k, NAY, ban_tin.Doc(), ct))
             self.assertIn("chưa có số liệu", kq["CÔNG NỢ PHẢI THU"][0][1])
-            self.assertEqual(len(gop_so.So(f).trang_moi), 5)
+            self.assertEqual(len(gop_so.So(f).trang_moi), 6)
 
     def test_ket_luan(self):
         with tempfile.TemporaryDirectory() as t:

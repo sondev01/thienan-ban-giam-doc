@@ -2,7 +2,7 @@
 
 Các phòng gửi theo mẫu của họ: Excel, Word, PDF, ảnh chụp. Không bắt họ đổi mẫu. Việc của trợ lý là đọc hiểu và chuyển đúng cột; đổi đơn vị, so lệch và ghi sổ để công cụ `gop_so.py` làm.
 
-Luồng: **tệp các phòng → Claude đọc, ghép sổ, phân tích → sổ mới có trang Kết luận → Duet báo cáo từ sổ đó**.
+Luồng chính: **các phòng bỏ tệp vào thư mục → 8 giờ sáng Duet đọc tệp mới, ghép sổ, phân tích, lưu sổ mới → báo cáo Giám đốc**. Duet hay Claude làm cũng theo đúng các bước dưới đây. Chạy tự động không có người trả lời: không dừng lại hỏi, chỗ nghi ngờ để ở trang Cần xác nhận và nêu tối đa 3 chỗ trong báo cáo; Giám đốc trả lời lúc nào thì lần chạy sau đưa vào.
 
 Tệp vào bằng hai cách: Giám đốc đính kèm vào cuộc trò chuyện, hoặc các phòng bỏ vào thư mục Google Drive (đọc `thu-muc-bao-cao.md`).
 
@@ -14,7 +14,7 @@ Cần hai thứ: **các tệp phòng** và **sổ điều hành kỳ trước**.
 2. **Với mỗi tệp xác định bốn điều**: phòng nào, ngày chốt số liệu, đơn vị tiền, số lũy kế hay số trong kỳ. Ngày chốt lấy trong tệp, không lấy ngày gửi. Không thấy thì để trống, công cụ sẽ đưa vào chỗ cần hỏi.
 3. **Lập tệp .json** đúng dạng `assets/mau_gop.json`, mỗi dòng nguồn một mục. Số tiền giữ nguyên như tệp gốc và ghi `don_vi`, không tự đổi.
 4. **Chạy `gop_so.py`**, rồi chạy `ban_tin.py` trên sổ vừa ra. Sổ bản cũ thiếu trang thì công cụ tự thêm.
-5. **Phân tích đủ tám nhóm** trong SKILL.md, tìm nguyên nhân nối giữa các phòng, không chỉ chép số:
+5. **Phân tích đủ chín nhóm** trong SKILL.md, tìm nguyên nhân nối giữa các phòng, không chỉ chép số:
    - Tiền thiếu: do khách nào chưa trả, vì sao, có phải vì nghiệm thu hoặc phát sinh chưa ký không.
    - Lãi giảm: do giá mua, hao hụt, phát sinh chưa duyệt hay chậm tiến độ. Chưa đủ số để biết thì nói là chưa biết, hỏi ai.
    - Chậm: do tiền, bản vẽ, mặt bằng, thầu phụ hay thiếu người. Đối chiếu trang Nhân sự chủ chốt.
@@ -44,6 +44,7 @@ Cần hai thứ: **các tệp phòng** và **sổ điều hành kỳ trước**.
 | Việc sắp tới | Đấu thầu, kinh doanh | Khả năng (%) do phòng ghi, không tự đặt. Đã ký hợp đồng thì chuyển sang Công trình và bỏ ở đây, nếu không sẽ tính hai lần |
 | Nhân sự chủ chốt | Nhân sự | Chỉ ghi tình trạng phòng nêu. Không suy đoán ai sắp nghỉ, không ghi lương, sức khỏe, chuyện riêng |
 | Vật tư, mua sắm | Vật tư, kho, QS | Thực dùng = nhập trừ tồn cuối kỳ. Định mức tính theo khối lượng đã làm, không phải cả công trình. Giá so sánh phải cùng quy cách, cùng nơi giao, cùng có hoặc không VAT |
+| Chỉ tiêu phòng | Báo cáo của mọi phòng, kể cả phòng không có trang riêng | Mỗi phòng 2 đến 5 chỉ tiêu. Kế hoạch và Thực hiện phải cùng kỳ: lũy kế so với kế hoạch lũy kế. Chiều tốt = Thấp cho thứ càng ít càng tốt (dư nợ vay, thuế quá hạn, sự cố), khi đó Kế hoạch là mức trần. Số tiền ghi cùng đơn vị ở hai cột, công cụ không tự đổi. Việc phòng xin quyết có hạn thì thêm cả ở trang Quyết định |
 | Quyết định | Tờ trình, kiến nghị trong báo cáo | Phòng chỉ được đưa vào mục Chờ quyết. Khoản mua chưa có trong kế hoạch chi thì nói rõ |
 | Cài đặt: Số dư tiền | Sổ quỹ, sao kê | Tiền tạm ứng phải dùng riêng cho công trình ghi vào `"tru"` của dòng đó, công cụ tự trừ; tệp không tách được thì nói rõ |
 
@@ -87,4 +88,4 @@ Duet báo cáo từ sổ mới nhất, nên ghép xong phải có một trong ha
 
 Nói rõ đã lưu hay chưa. Chưa lưu thì Duet vẫn đang đọc sổ cũ.
 
-Dùng bot Zalo thì bot đọc Google Trang tính: chép thêm các trang Công trình, Thu chi, Việc giao, Hạn, Quyết định, Cài đặt sang bảng tính có bot, dán đè từ ô A1. Bot không đọc năm trang theo dõi thêm và trang Kết luận.
+Dùng bot Zalo thì bot đọc Google Trang tính: chép thêm các trang Công trình, Thu chi, Việc giao, Hạn, Quyết định, Cài đặt sang bảng tính có bot, dán đè từ ô A1. Bot không đọc sáu trang theo dõi thêm và trang Kết luận.

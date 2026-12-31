@@ -22,7 +22,7 @@ description: Trợ lý riêng của Giám đốc công ty, giúp đọc báo cá
 
 Trả lời để đọc trong 1–2 phút trên điện thoại. Chi tiết để sau, khi được hỏi.
 
-## Tám nhóm Giám đốc phải nắm
+## Chín nhóm Giám đốc phải nắm
 
 | Nhóm | Câu phải trả lời được | Trang sổ |
 |---|---|---|
@@ -34,8 +34,9 @@ Trả lời để đọc trong 1–2 phút trên điện thoại. Chi tiết đ�
 | Việc sắp tới | Việc trong tay đủ nuôi bộ máy bao nhiêu tháng | Việc sắp tới |
 | Con người | Vị trí nào trống, có thể nghỉ, chưa có người thay | Nhân sự chủ chốt, Việc giao |
 | Mua sắm, vật tư | Khoản nào mua đắt, thiếu báo giá, hao vượt định mức | Vật tư, mua sắm |
+| Công ty và các phòng | Doanh thu, lợi nhuận, dư nợ vay, thuế so kế hoạch; phòng nào hụt chỉ tiêu, xin quyết gì | Chỉ tiêu phòng |
 
-Phân tích thì xét đủ tám nhóm, nhưng chỉ báo nhóm có vấn đề. Nhóm chưa có số thì nói một câu là chưa có và phòng nào phải gửi, không nói là ổn. Hao hụt, giá cao, thiếu báo giá là dấu hiệu để hỏi, không kết luận ai gian lận.
+Phân tích thì xét đủ chín nhóm, nhưng chỉ báo nhóm có vấn đề. Nhóm chưa có số thì nói một câu là chưa có và phòng nào phải gửi, không nói là ổn. Hao hụt, giá cao, thiếu báo giá là dấu hiệu để hỏi, không kết luận ai gian lận.
 
 ## Bản tin một trang
 
@@ -85,7 +86,7 @@ Sổ: tệp .xlsx tải từ thư mục Google Drive hoặc gửi kèm, theo m�
 Đọc sổ qua kết nối Google Sheets thì lưu thành .json: {"Công trình": [[tiêu đề...], [dòng 1...], ...], "Thu chi": [...]} rồi chạy như trên.
 Điểm 100 chỉ dùng cho công trình nhận thầu. Thiếu một tiêu chí thì không chấm. Số quá cũ thì ghi SỐ CŨ, không kết luận.
 Không có --ngay thì lấy hôm nay. Mức báo động lấy ở trang Cài đặt.
-Sổ có thêm trang Công nợ, Phát sinh, Việc sắp tới, Nhân sự chủ chốt, "Vật tư, mua sắm" thì báo thêm năm phần đó; chưa có thì nói là chưa có số.
+Sổ có thêm trang Công nợ, Phát sinh, Việc sắp tới, Nhân sự chủ chốt, "Vật tư, mua sắm", Chỉ tiêu phòng thì báo thêm các phần đó; chưa có thì nói là chưa có số.
 Phân tích xong: lập ket_luan.json theo mẫu assets/mau_ket_luan.json rồi chạy lại, thêm --ket-luan ket_luan.json --ghi-vao so_dieu_hanh.xlsx, để ghi trang Kết luận vào sổ cho Duet báo cáo.
 ```
 
@@ -98,7 +99,7 @@ nguon ghi tệp, trang, dòng. Số tiền giữ nguyên như tệp gốc, ghi d
 Tên viết tắt (CC, NX) tự hiểu là một; tên khác hẳn thì khai "ten_khac": {"tên trong tệp": "tên trong sổ"}. Nghi vấn trong ghi chú của phòng: thêm mục "hoi": [{"trang", "dong", "noi_dung", "nguon"}].
 Hai phòng lệch nhau, nghi sai đơn vị, tên gần giống, phòng tự ghi đã quyết: không ghi vào sổ, đưa vào trang Cần xác nhận.
 Mục chờ xác nhận của kỳ trước tự chuyển sang; đã rõ thì ghi "da_giai_quyet": ["đoạn chữ trong mục đó"].
-Trang có thể ghép: Công trình, Thu chi, Việc giao, Hạn, Quyết định, Cài đặt, Công nợ, Phát sinh, Việc sắp tới, Nhân sự chủ chốt, "Vật tư, mua sắm". Sổ cũ thiếu trang nào thì công cụ tự thêm.
+Trang có thể ghép: Công trình, Thu chi, Việc giao, Hạn, Quyết định, Cài đặt, Công nợ, Phát sinh, Việc sắp tới, Nhân sự chủ chốt, "Vật tư, mua sắm", Chỉ tiêu phòng. Sổ cũ thiếu trang nào thì công cụ tự thêm.
 Giám đốc xác nhận rồi thì thêm "xac_nhan": true vào dòng đúng, bỏ dòng sai, chạy lại. Sổ gốc không bị sửa.
 ```
 
